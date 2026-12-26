@@ -670,6 +670,17 @@ class Helper:
 def main():
     root = tk.Tk()
     root.withdraw()
+    if sys.argv[1:] == ["--self-test"]:
+        # Exercise the frozen runtime without opening or controlling Spotify.
+        root.update_idletasks()
+        Desktop(root.winfo_id, None, None)
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as sample:
+            sample.writestr("liked.csv", "Track URI\nspotify:track:" + "a"*22)
+        jobs = load_export(archive)
+        assert jobs[0][3] and len(jobs[0][1]) == 1
+        root.destroy()
+        return
     path = filedialog.askopenfilename(title="Select OLD account Exportify or Spotify Account Data ZIP",
                                       filetypes=[("Spotify export", "*.zip")])
     if not path:
@@ -677,7 +688,9 @@ def main():
     try:
         jobs = load_export(path)
         key = hashlib.sha256(json.dumps(jobs).encode()).hexdigest()[:16]
-        file = Path(__file__).with_name(f"free-progress-{key}.json")
+        # A one-file executable unpacks __file__ into a temporary directory.
+        entry = sys.executable if getattr(sys, "frozen", False) else __file__
+        file = Path(entry).with_name(f"free-progress-{key}.json")
         if not messagebox.askokcancel("Check Spotify first",
                 f"{len(jobs)} lists including {sum(j[3] for j in jobs)} Liked Songs list(s).\n"
                 "Check that Spotify desktop is on the NEW account. Disable public playlists if needed. "

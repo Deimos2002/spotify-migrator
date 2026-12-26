@@ -5,5 +5,7 @@
 .env*
 .venv/
 vendor/
+build/
+dist/
 __pycache__/
 *.pyc

@@ -1,0 +1,86 @@
+SPOTIFY FREE   /   Automatic Windows desktop transfer
+
+Use Python 3.10+ and the Windows Spotify desktop app in English. Extract
+the entire ZIP. Keep the vendor folder beside Spotify-Free.py. It includes
+comtypes 1.5.1 and its license. No API app, Premium or pip install required.
+
+Before starting
+1. For an on-demand export, open https://exportify.app/ in English, grant
+   read-only access to the OLD account and use Export All. Keep the ZIP
+   intact. The helper uses CSV filenames as playlist names and ignores
+   saved albums. Check the summary for Liked Songs before starting. If
+   absent, rename the likes CSV inside the ZIP to liked_songs.csv.
+   Alternatively use Account data from https://www.spotify.com/account/privacy/
+   on the OLD account. Keep either ZIP private. Stick with one export when
+   resuming, since a different archive can start a new transfer.
+2. Sign into Spotify desktop on the NEW account. Check the profile yourself.
+   The script cannot identify which account is active. New playlists may be
+   public, including the temporary Liked Songs playlist. Turn off publishing
+   new playlists in Spotify's settings before starting. Use English, maximize
+   Spotify, open Home and close dialogs.
+3. The tool uses Windows accessibility controls and keyboard shortcuts.
+   Spotify restricts automated access and collection. Automated use may
+   carry account risk. Review https://www.spotify.com/us/legal/user-guidelines/
+   before proceeding. The script reads source data from your local ZIP and
+   checks destination controls in Spotify. It overwrites your clipboard.
+   Consider disabling clipboard sync/history. Use a single instance.
+
+Run
+   Open the extracted folder in File Explorer. Type powershell in its
+   address bar, press Enter, then run
+       python .\Spotify-Free.py
+
+   Select the OLD account's Exportify or Spotify ZIP. Review the summary,
+   click OK, focus Spotify on the NEW account and press F9 once.
+   F10 checks all exported links without changing the library, even when
+   progress exists. Both modes overwrite the clipboard. Maximize Spotify,
+   expand Your Library and clear filters or searches before starting.
+   On media keyboards use Fn+F9. The helper hides while it runs.
+
+   Keep the desktop unlocked and Spotify in front. Leave the mouse and
+   keyboard alone. Hold Esc to stop, or switch windows. An action already
+   sent may complete. Do not run this while using the PC for other work.
+
+What happens
+   Before creating a list, F9 checks the library for matching titles.
+   Spaces and underscores are treated alike. Existing exact track sequences
+   and already saved likes are skipped. Conflicting matches stop the run.
+   Renamed lists and lists hidden by filters or a very large virtualized
+   sidebar may not be detected. Use F10 first on a previous migration.
+   The tool creates and names each missing playlist, pastes batches of up to 100
+   links and checks the displayed song count. For likes it creates a
+   Transfer - Liked Songs playlist, selects tracks and uses the Liked Songs
+   menu. It checks the resulting menu state, not every individual like.
+   F9 gives each new temporary playlist a random suffix and automatically
+   removes it after the selection shows as liked and the count and exact
+   deletion prompt match. If verification fails, the helper stops.
+   Older unmarked and manually created playlists are never auto-deleted.
+   Counts alone cannot verify identities or order. Use F10 after migration.
+   The script does not recreate follows or copy dates, covers or folders.
+   It can only copy exported tracks and episodes with valid Spotify IDs.
+   Lists above 10,000 links are split. Original duplicates are intentional.
+
+If it stops
+   Spotify versions differ. The helper stops on unexpected controls,
+   partial pastes or a focus change. Check the named playlist and count.
+   Keep free-progress-*.json beside the script. It belongs to this export,
+   not an account. Always resume on the same destination. For a transfer
+   begun with the previous version, copy its JSON into this folder first.
+
+   If the count matches the saved progress, open that exact playlist
+   and press F9 again. For a partially created list, finish naming it
+   first. If creation never happened, choose that list and reset progress
+   before F9. Reset only changes the local record and can cause duplicates.
+   If a paste succeeded but was not recorded, use the manual confirm button
+   only after checking the whole batch. Never repeat a partial paste.
+   If only part arrived, add the missing items manually before confirming.
+
+   Manual fallback in Spotify while the helper is open
+   F6   Create an empty playlist once.
+   F7   Paste its name into the selected title field. Save the title.
+   F8   Paste the next links with focus on the playlist body.
+   Check the count, then confirm in the helper. For the temporary list,
+   click a song, press Ctrl+A, right-click and save to Liked Songs before
+   confirming its final batch. If Spotify rejects multi-link pastes, stop.
+
+   Always verify the new library before closing the original account.

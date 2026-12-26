@@ -1,0 +1,9 @@
+*.zip
+*.csv
+*.json
+*.tmp
+.env*
+.venv/
+vendor/
+__pycache__/
+*.pyc
